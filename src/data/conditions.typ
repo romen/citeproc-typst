@@ -20,6 +20,7 @@
   // Standard CSL types
   "article": "article-journal",
   "book": "book",
+  "proceedings": "book",
   "inbook": "chapter",
   "incollection": "chapter",
   "inproceedings": "paper-conference",
