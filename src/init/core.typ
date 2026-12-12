@@ -288,6 +288,7 @@
         sorted-keys: sorted-keys,
         disambig-states: disambig-states,
       ),
+      auto-links: auto-links,
     )
 
     // Build pre-rendered entry data

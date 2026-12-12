@@ -2,7 +2,7 @@
 //
 // Provides csl-bibliography() and get-cited-entries() functions.
 
-#import "../core/mod.typ": _abbreviations, _bib-data, _csl-style
+#import "../core/mod.typ": _abbreviations, _bib-data, _config, _csl-style
 #import "../output/mod.typ": get-rendered-entries
 #import "../parsing/mod.typ": detect-language
 #import "../init/core.typ": _get-precomputed
@@ -50,6 +50,7 @@
     style,
     abbreviations: abbrevs,
     precomputed: precomputed, // Use cached sorted-keys and disambig-states
+    auto-links: _config.get().at("auto-links", default: true),
   )
 
   // Build rich entry data

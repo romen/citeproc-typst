@@ -120,6 +120,7 @@
   style,
   abbreviations: (:),
   precomputed: none,
+  auto-links: true,
 ) = {
   let uses-citation-number = style-uses-citation-number(style)
   let bib = style.at("bibliography", default: (:))
@@ -270,6 +271,7 @@
         author-substitute-rule: substitute-rule,
         author-substitute-count: matching-count,
         substitute-vars: substitute-vars,
+        auto-links: auto-links,
       ),
       rendered-body: render-entry-ir(
         e,
@@ -280,6 +282,7 @@
         author-substitute-rule: substitute-rule,
         author-substitute-count: matching-count,
         substitute-vars: substitute-vars,
+        auto-links: auto-links,
       ),
       rendered-number: render-citation-number(
         e.entry,

@@ -160,6 +160,20 @@
   true
 }
 
+/// Link target for a variable that `auto-links` turns into a link, or none.
+#let _auto-link-dest(var-name, val) = {
+  if type(val) != str or val == "" { return none }
+  if var-name == "DOI" {
+    if val.starts-with("http://") or val.starts-with("https://") { val } else {
+      "https://doi.org/" + val
+    }
+  } else if var-name == "URL" { val } else if var-name == "PMID" {
+    "https://pubmed.ncbi.nlm.nih.gov/" + val
+  } else if var-name == "PMCID" {
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/" + val
+  } else { none }
+}
+
 /// Process a leaf node (text variable/value/term, number, label)
 /// Returns: (content, var-state, done-vars)
 #let process-leaf(node, ctx) = {
@@ -316,7 +330,12 @@
         let ends = if type(quoted) == str { quoted.ends-with(".") } else {
           false
         }
-        (finalize(quoted, final-attrs), "var", (), ends) // Variable has output
+        // auto-links: the variable's text links to its target; affixes stay outside the link
+        let dest = if ctx.at("auto-links", default: false) {
+          _auto-link-dest(var-name, val)
+        } else { none }
+        let body = if dest != none { link(dest, quoted) } else { quoted }
+        (finalize(body, final-attrs), "var", (), ends) // Variable has output
       } else if var-name == "year-suffix" {
         let suffix = ctx.at("year-suffix", default: none)
         if suffix != none and suffix != "" {
