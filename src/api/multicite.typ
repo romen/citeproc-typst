@@ -270,6 +270,19 @@
         )
         (..item, entry: entry, sort-keys: keys)
       })
+      // The citation number is not a field of the entry: sort keys on the
+      // citation-number variable take it from the citation order.
+      let with-entries = with-entries.map(item => {
+        let keys = citation-sort
+          .zip(item.sort-keys)
+          .map(((spec, key)) => if spec.at("variable", default: none) == "citation-number" {
+            let order = spec.at("sort", default: "ascending")
+            // Values compare as strings: zero-pad the number
+            let n = str(citations.order.at(item.key, default: 0))
+            (order: order, value: "0" * calc.max(0, 9 - n.len()) + n)
+          } else { key })
+        (..item, sort-keys: keys)
+      })
       // Use sort-entries to apply the sort
       let sorted = sort-entries(with-entries)
       // Return just the normalized items (without sort-keys)
