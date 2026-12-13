@@ -202,6 +202,20 @@
       disambig-states.insert(e.key, disambig)
     }
 
+    // A numeric style with a sorted bibliography numbers its entries in the
+    // bibliography's order, so citations must use the same numbers.
+    let bib-spec = style.at("bibliography", default: (:))
+    if (
+      style-uses-citation-number(style)
+        and type(bib-spec) == dictionary
+        and bib-spec.at("sort", default: ()).len() > 0
+    ) {
+      citations.order = sorted-keys
+        .enumerate()
+        .map(((i, key)) => (key, i + 1))
+        .to-dict()
+    }
+
     // Get abbreviations for rendering
     let abbrevs = _abbreviations.get()
 
